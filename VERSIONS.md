@@ -5,3 +5,4 @@
 | Date | Work ID | Scope | Title |
 |---|---|---|---|
 | 2026-12-08 | `fill-mod-101-cv-role-and-perception-stack-architecture-solutions` | `mod-101-cv-role-and-perception-stack-architecture` | Fill mod-101-cv-role-and-perception-stack-architecture module exercise solutions |
+| 2026-12-09 | `fill-mod-102-deep-cv-architectures-and-pretraining-solutions` | `mod-102-deep-cv-architectures-and-pretraining` | Fill mod-102-deep-cv-architectures-and-pretraining module exercise solutions |
