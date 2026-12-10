@@ -87,7 +87,7 @@ cell. Totals are tie-breakers, not decisions.
   commercial use without AGPL compliance requires an Enterprise license;
   this is the single most common governance miss on this family.
 - **Anchor-based two-stage (Faster R-CNN, Mask R-CNN, Cascade R-CNN).** RPN
-  + RoIAlign + per-RoI head. Best per-class sample efficiency, strongest
+  plus RoIAlign plus per-RoI head. Best per-class sample efficiency, strongest
   for mask prediction out of the box, highest wall-clock cost. Detectron2
   is the reference implementation. Apache-2 license.
 - **Set-prediction transformer (DETR, Deformable DETR, DINO-DETR, Co-DETR,
