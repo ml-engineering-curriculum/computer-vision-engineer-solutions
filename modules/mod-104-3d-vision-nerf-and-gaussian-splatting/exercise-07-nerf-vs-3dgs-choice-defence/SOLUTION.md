@@ -208,7 +208,7 @@ Scored out of 21. 15+ passes.
 4. **Vendoring the Inria 3DGS rasteriser into a commercial build.**
    The Inria license is research-only. This is the single most
    common governance failure on 3DGS projects. Nerfstudio splatfacto
-   + gsplat (both Apache-2) is the pragmatic path and must be named
+   plus gsplat (both Apache-2) is the pragmatic path and must be named
    explicitly.
 5. **Ignoring dynamic content.** Both families produce floaters on
    movers. If the capture pipeline cannot enforce a static-scene
