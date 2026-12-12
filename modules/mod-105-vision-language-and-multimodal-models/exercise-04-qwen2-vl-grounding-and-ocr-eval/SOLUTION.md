@@ -313,10 +313,9 @@ continuing eval cadence in exercise-06.
 ```
 
 **Numbers in the example are illustrative.** The harness fills them
-in from the real run; <!-- needs-research: insert the released
-Qwen2.5-VL public RefCOCO / OCRBench numbers from the Hugging Face
-model card at run time; do not hard-code numbers in this solution --
-if a verified number is required before auto-merge. -->
+in from the real run; do not hard-code public RefCOCO / OCRBench
+numbers in this solution — read them from the released model card at
+run time.
 
 ### 2.6 Why the internal gold slice exists alongside RefCOCO
 
