@@ -77,8 +77,8 @@ Pin exactly, in `contract.yaml`:
   to be recorded.
 - **L2 normalisation and similarity semantics.** CLIP cosine similarity
   on L2-normalised embeddings is in `[-1, 1]` and scaled by a learned
-  temperature at train time (~100). SigLIP uses sigmoid-of-(scale * sim
-  + bias); the service must expose the scale **and** the bias so
+  temperature at train time (~100). SigLIP uses sigmoid-of-(scale * sim +
+  bias); the service must expose the scale **and** the bias so
   consumers do not reconstruct half-wrong decisions.
 - **Pooling.** CLIP projects the CLS-token image feature and the
   EOS-token text feature. SigLIP uses a MAP (multi-head attention pooling)

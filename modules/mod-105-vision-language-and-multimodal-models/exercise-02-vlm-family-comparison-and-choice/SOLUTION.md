@@ -147,8 +147,8 @@ Interpretation:
   tiling recipe and prompt template. Swap is one container image + one
   prompt file; no data pipeline change.
 - **Degraded fallback:** CLIP (from
-  [exercise-01](../exercise-01-clip-and-siglip-embedder-standardisation/SOLUTION.md))
-  + per-class logistic regression on the top-100 fault codes. Keeps
+  [exercise-01](../exercise-01-clip-and-siglip-embedder-standardisation/SOLUTION.md)) +
+  per-class logistic regression on the top-100 fault codes. Keeps
   the service up with reduced coverage when the chosen VLM is
   unavailable. Write it as a feature flag, not a code branch.
 - **Trip-wire:** if the eval harness in
