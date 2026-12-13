@@ -2,24 +2,24 @@
 
 ML Engineering Curriculum · Level 40 · [learning](https://github.com/ml-engineering-curriculum/computer-vision-engineer-learning) · [solutions](https://github.com/ml-engineering-curriculum/computer-vision-engineer-solutions)
 
-_Generated 2026-12-06 by `aicg org completeness`._
+_Generated 2026-12-13 by `aicg org completeness`._
 
-**Overall: 50%**
+**Overall: 71%**
 
 | | Progress | Count |
 |---|---|---|
 | Learning | `██████████` 100% | 12/12 modules complete |
-| Solutions | `░░░░░░░░░░` 0% | 0/74 exercises solved |
+| Solutions | `████░░░░░░` 42% | 31/74 exercises solved |
 
 ## Modules
 
 | Module | Status | Words | Chapters | Exercises | Quiz | Solutions |
 |---|---|---|---|---|---|---|
-| `mod-101-cv-role-and-perception-stack-architecture` | ✅ Complete | 17,346 | 7 | 4 | — | 0/4 |
-| `mod-102-deep-cv-architectures-and-pretraining` | ✅ Complete | 18,991 | 7 | 6 | — | 0/6 |
-| `mod-103-detection-segmentation-tracking-production` | ✅ Complete | 25,486 | 8 | 7 | — | 0/7 |
-| `mod-104-3d-vision-nerf-and-gaussian-splatting` | ✅ Complete | 32,021 | 10 | 7 | — | 0/7 |
-| `mod-105-vision-language-and-multimodal-models` | ✅ Complete | 24,205 | 6 | 7 | — | 0/7 |
+| `mod-101-cv-role-and-perception-stack-architecture` | ✅ Complete | 17,346 | 7 | 4 | — | 4/4 |
+| `mod-102-deep-cv-architectures-and-pretraining` | ✅ Complete | 18,991 | 7 | 6 | — | 6/6 |
+| `mod-103-detection-segmentation-tracking-production` | ✅ Complete | 25,486 | 8 | 7 | — | 7/7 |
+| `mod-104-3d-vision-nerf-and-gaussian-splatting` | ✅ Complete | 32,021 | 10 | 7 | — | 7/7 |
+| `mod-105-vision-language-and-multimodal-models` | ✅ Complete | 24,205 | 6 | 7 | — | 7/7 |
 | `mod-106-generative-vision-and-diffusion` | ✅ Complete | 29,704 | 6 | 6 | — | 0/6 |
 | `mod-107-cv-data-engineering-and-synthetic-data` | ✅ Complete | 28,463 | 7 | 6 | — | 0/6 |
 | `mod-108-cv-evaluation-robustness-and-safety` | ✅ Complete | 34,865 | 8 | 6 | — | 0/6 |
