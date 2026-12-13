@@ -286,8 +286,8 @@ For either model on a consumer GPU:
    the executed license (if any).
 3. **Envelope measured on target hardware.** VRAM / latency / peak
    frames come from a run on the actual deployment GPU, not from a
-   model-card number. Mark unverified numbers with `<!-- needs-research:
-   ... -->`.
+   model-card number. Any number not measured locally is flagged as
+   unverified in the report so it can be sourced before sign-off.
 4. **Per-pipeline conditioning sanity.** SVD without an input image
    should fail or default; CogVideoX without a prompt should fail. The
    script enforces both as `required=True`.
