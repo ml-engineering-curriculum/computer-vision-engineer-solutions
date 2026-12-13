@@ -424,7 +424,7 @@ Scored out of 21. 15+ passes.
 
 | Dimension | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
-| **Forward process understanding** — explains `q(x_t|x_0)`, `ᾱ_t`, `β_t`, and cosine vs. linear schedule | none | names the schedule | derives SNR at t | derives SNR + explains why cosine is default |
+| **Forward process understanding** — explains `q(x_t\|x_0)`, `ᾱ_t`, `β_t`, and cosine vs. linear schedule | none | names the schedule | derives SNR at t | derives SNR + explains why cosine is default |
 | **Prediction parameterisation** — reader can convert between `ɛ`, `x0`, `v` | not covered | names the three | writes the conversion | writes the conversion + shows training loss identity |
 | **Sampler correctness** — DDPM ≡ DDIM(K=T, eta=1) verified | not shown | claimed | shown visually | shown + numerically within tol |
 | **Step-count vs. quality curve** — knee identified | missing | single number | curve, no knee | curve + knee + production recommendation |
