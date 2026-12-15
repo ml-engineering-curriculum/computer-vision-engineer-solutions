@@ -8,3 +8,4 @@
 | 2026-12-09 | `fill-mod-102-deep-cv-architectures-and-pretraining-solutions` | `mod-102-deep-cv-architectures-and-pretraining` | Fill mod-102-deep-cv-architectures-and-pretraining module exercise solutions |
 | 2026-12-10 | `fill-mod-103-detection-segmentation-tracking-production-solutions` | `mod-103-detection-segmentation-tracking-production` | Fill mod-103-detection-segmentation-tracking-production module exercise solutions |
 | 2026-12-11 | `fill-mod-104-3d-vision-nerf-and-gaussian-splatting-solutions` | `mod-104-3d-vision-nerf-and-gaussian-splatting` | Fill mod-104-3d-vision-nerf-and-gaussian-splatting module exercise solutions |
+| 2026-12-15 | `fill-mod-107-cv-data-engineering-and-synthetic-data-solutions` | `mod-107-cv-data-engineering-and-synthetic-data` | Fill mod-107-cv-data-engineering-and-synthetic-data module exercise solutions |
