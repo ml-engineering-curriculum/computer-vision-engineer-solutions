@@ -422,9 +422,7 @@ if __name__ == "__main__":
 The 3× ratio gate is a *drill-level placeholder*. NIST reports
 publish the ratios without declaring a pass/fail bar; the deployer
 picks the bar. The audit plan must name whichever bar the team
-commits to and justify it in writing. `<!-- needs-research: the
-team must set a numeric fairness gate justified for the specific
-deployment context before publishing a live model card. -->`
+commits to and justify it in writing.
 
 ### 2.4 Gate check
 
