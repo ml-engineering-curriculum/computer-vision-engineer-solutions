@@ -1,8 +1,8 @@
 # Exercise 03 — RobustBench and Foolbox Adversarial Evaluation
 
 Module: `mod-108-cv-evaluation-robustness-and-safety`
-Type: implementation exercise (runnable adversarial-evaluation driver
-+ reporting artifacts + grading rubric)
+Type: implementation exercise (runnable adversarial-evaluation driver +
+reporting artifacts + grading rubric)
 
 ---
 
