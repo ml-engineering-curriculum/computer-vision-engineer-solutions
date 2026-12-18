@@ -421,7 +421,7 @@ Automatic failures:
    `to_k`, `to_v` is insufficient on SD 1.5 — the adapter is too
    under-parameterised. Covering the entire UNet is overkill and
    explodes the artifact. The reference list (all attention projections
-   + the FFN linears) is the empirically defended middle.
+   plus the FFN linears) is the empirically defended middle.
 4. **4-step mode shipped as the primary quality mode.** Visibly
    rougher than 8-step on texture and faces; 4-step is a UX preview,
    not a final-image mode.
