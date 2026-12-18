@@ -311,11 +311,11 @@ The question "how many RTSP streams fit?" has three independent
 ceilings and the pipeline runs at the minimum:
 
 1. **Decode bandwidth.** The NVDEC unit on the target device has a
-   fixed throughput. For Orin NX, two NVDECs decode on the order of
-   8–12 simultaneous 1080p30 H.264 streams, device-dependent.
-   <!-- needs-research: exact streams/NVDEC number per Jetson SKU for
-   the current release of DeepStream; Jetson SKU specs change between
-   JetPack releases. -->
+   fixed throughput. The Jetson Orin NX datasheet (DS-10712-001)
+   gives up to 11 simultaneous 1080p30 H.264 Baseline/Main/High
+   streams as the on-module decode ceiling; the DeepStream-usable
+   number is lower once inference and memory are accounted for, and
+   per-codec limits shift with JetPack releases.
 2. **Inference FLOPs.** `N_streams × target_fps × per-frame_cost`.
    At batch size B with amortisation, measure on the actual engine
    and device; the TRT profiler reports it.

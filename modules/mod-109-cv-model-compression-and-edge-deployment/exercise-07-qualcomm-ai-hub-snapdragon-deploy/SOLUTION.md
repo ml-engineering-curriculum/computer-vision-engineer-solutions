@@ -78,11 +78,11 @@ microarchitectures differ across generations. Picking the target
 is a product decision:
 
 - **Snapdragon 8 Gen 3 (SM8650).** The 2024 flagship phone target.
-  HTP v79; large on-chip tensor scratch; the right target for
+  HTP v75; large on-chip tensor scratch; the right target for
   interactive UX on Android flagships.
-- **Snapdragon 8 Gen 2 / 8+ Gen 1.** Older flagships; HTP v73.
+- **Snapdragon 8 Gen 2 (SM8550).** Older flagship; HTP v73.
   Smaller models fit cleanly; the same compiled artifact does not
-  run on v79 and vice versa, so the shipping app needs **one
+  run on v75 and vice versa, so the shipping app needs **one
   artifact per target class**.
 - **Snapdragon X Elite / X Plus.** The Windows-on-Arm laptop SKU.
   Different form factor, similar HTP architecture to Gen 3;
@@ -92,9 +92,10 @@ is a product decision:
 
 The product owner picks the target floor — the lowest Snapdragon
 the app will support — and the deployment ships artifacts for each
-supported target.
-<!-- needs-research: Exact HTP architecture version numbers per
-Snapdragon SKU and their forward/backward compatibility shift. -->
+supported target. HTP-arch-per-SKU mappings and the "loading a
+context binary generated for a different HTP arch may give
+indeterminate result" compatibility rule are documented in the
+Qualcomm AI Runtime (QAIRT) SDK HTP backend reference.
 
 ### 2.3 Submission flow
 
