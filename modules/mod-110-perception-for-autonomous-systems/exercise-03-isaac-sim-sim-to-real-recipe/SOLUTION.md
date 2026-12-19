@@ -295,10 +295,10 @@ def generate_report(real_eval, sim_eval, mixed_eval, out_path):
 
 ## 3. Validation steps
 
-1. **Rig-parity check.** Dump the synthetic calibration (intrinsics
-   + extrinsics for all cameras and LiDAR) and diff against the
-   nuScenes calibration. The fields should match to within a mm /
-   degree.
+1. **Rig-parity check.** Dump the synthetic calibration
+   (intrinsics + extrinsics for all cameras and LiDAR) and diff
+   against the nuScenes calibration. The fields should match to
+   within a mm / degree.
 2. **Exporter round-trip.** Load five synthetic episodes with the
    `nuscenes-devkit` and run the exercise-01 calibration
    round-trip test (project LiDAR into each camera; ≥90% of points
