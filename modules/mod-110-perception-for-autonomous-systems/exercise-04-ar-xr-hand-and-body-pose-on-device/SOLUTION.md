@@ -78,30 +78,41 @@ syntax = "proto3";
 
 package perception.pose;
 
-// Vec3 is a container; the meaning of its axes is set by the
-// enclosing CoordinateSpace. See CoordinateSpace below.
-message Vec3 { float x = 1; float y = 2; float z = 3; }
+// Metric 3D point in the head/device frame: right-handed metres,
+// +X right, +Y up, +Z out of the display. Only set by adapters
+// whose vendor API returns true metric joints.
+message Vec3Metric { float x = 1; float y = 2; float z = 3; }
 
-// How to interpret a Joint's `position` field. The schema does
-// not silently assume metric device-frame coordinates: adapters
-// that publish image-space landmarks (ARKit hand, MediaPipe hand)
-// must declare it, so downstream consumers do not treat
-// normalised [0, 1] image coordinates or wrist-relative landmark
-// units as metres in the head/device frame.
+// Image-space landmark. x, y are normalised image coordinates in
+// [0, 1] across the source frame. z is either 0 (2D vendor APIs
+// such as ARKit hand) or a wrist-relative pseudo-depth in the
+// same normalised units (MediaPipe); the enclosing
+// `CoordinateSpace` discriminates. NOT metres, NOT in the
+// head/device frame.
+message ImageLandmark { float x = 1; float y = 2; float z = 3; }
+
+// How to interpret a Joint's `metric_position` / `image_landmark`
+// payload. The schema does not silently assume metric device-frame
+// coordinates: adapters that publish image-space landmarks (ARKit
+// hand, MediaPipe hand) must declare it, so downstream consumers
+// do not treat normalised [0, 1] image coordinates or wrist-
+// relative landmark units as metres in the head/device frame.
 enum CoordinateSpace {
   COORDINATE_SPACE_UNKNOWN = 0;
   // Right-handed metres, +X right, +Y up, +Z out of the display,
   // origin at the head/device. Use only when the vendor API
   // actually returns metric 3D joints (OpenXR hand, Vision 3D
-  // body pose).
+  // body pose). Joints populate `metric_position`.
   COORDINATE_SPACE_DEVICE_METRIC = 1;
   // Normalised image coordinates: x, y in [0, 1] across the
   // source frame; z is undefined (set to 0). Used by ARKit's 2D
   // hand pose and, when depth is unavailable, by MediaPipe hand.
+  // Joints populate `image_landmark`.
   COORDINATE_SPACE_IMAGE_NORMALIZED = 2;
   // MediaPipe landmark space: x, y in normalised image
   // coordinates and z as a wrist-relative pseudo-depth in the
-  // same normalised units — NOT metres.
+  // same normalised units — NOT metres. Joints populate
+  // `image_landmark`.
   COORDINATE_SPACE_MEDIAPIPE_LANDMARK = 3;
 }
 
@@ -114,8 +125,15 @@ enum TrackingState {
 
 message Joint {
   string name = 1;              // From the canonical joint list.
-  Vec3 position = 2;            // Interpreted per the enclosing
-                                // Hand/Body `coordinate_space`.
+  // Exactly one of the two coordinate payloads is populated,
+  // matching the enclosing Hand/Body `coordinate_space`. The
+  // `oneof` prevents a consumer from accidentally reading an
+  // image-space landmark as a metric 3D position.
+  oneof coords {
+    Vec3Metric metric_position = 2;  // DEVICE_METRIC only.
+    ImageLandmark image_landmark = 5;// IMAGE_NORMALIZED or
+                                     // MEDIAPIPE_LANDMARK.
+  }
   float confidence = 3;         // [0, 1] from the vendor API.
   TrackingState state = 4;
 }
@@ -204,9 +222,11 @@ PoseFrame BuildFrame(XrHandTrackerEXT tracker, XrTime time,
         XR_SPACE_LOCATION_POSITION_VALID_BIT) != 0;
     const bool pos_tracked = (loc.locationFlags &
         XR_SPACE_LOCATION_POSITION_TRACKED_BIT) != 0;
-    j->mutable_position()->set_x(loc.pose.position.x);
-    j->mutable_position()->set_y(loc.pose.position.y);
-    j->mutable_position()->set_z(loc.pose.position.z);
+    // OpenXR returns true metric joints; populate the metric
+    // arm of the oneof. image_landmark is left unset.
+    j->mutable_metric_position()->set_x(loc.pose.position.x);
+    j->mutable_metric_position()->set_y(loc.pose.position.y);
+    j->mutable_metric_position()->set_z(loc.pose.position.z);
     j->set_state(pos_tracked ? TRACKING_TRACKED :
                  pos_valid   ? TRACKING_INFERRED :
                                TRACKING_NONE);
@@ -273,11 +293,16 @@ final class ARKitHandAdapter {
                                         state: .trackingNone))
                     continue
                 }
+                // Vision hand pose is 2D image-space. Populate the
+                // image_landmark arm of the oneof (NOT metric_position);
+                // z = 0 is a placeholder because Vision supplies no
+                // depth, and the schema forbids writing it into the
+                // metric field.
                 joints.append(Joint(
                     name: name.rawValue,
-                    position: Vec3(x: Float(p.location.x),
-                                   y: Float(p.location.y),
-                                   z: 0),            // 2D hand pose
+                    imageLandmark: ImageLandmark(x: Float(p.location.x),
+                                                 y: Float(p.location.y),
+                                                 z: 0),
                     confidence: p.confidence,
                     state: p.confidence > 0.3 ? .trackingTracked
                                               : .trackingInferred))
@@ -305,15 +330,18 @@ final class ARKitHandAdapter {
 
 Design notes:
 
-- **ARKit hand pose is 2D by default.** The adapter sets `z = 0`
-  *and* publishes `Hand.coordinate_space =
-  COORDINATE_SPACE_IMAGE_NORMALIZED`, so consumers never treat
-  these normalised image coordinates as metric device-frame
-  joints. Writing 2D landmarks into a schema that silently
-  implies metres is a schema lie — the explicit discriminator
-  makes it a declared one.
-- **Vision 3D body pose returns depth.** The body adapter emits
-  real `Vec3` positions in metres and sets
+- **ARKit hand pose is 2D by default.** The adapter writes to
+  `Joint.image_landmark` (the image-space arm of the schema's
+  `oneof`), sets `z = 0` as a placeholder, *and* publishes
+  `Hand.coordinate_space = COORDINATE_SPACE_IMAGE_NORMALIZED`.
+  Because `metric_position` is left unset, a consumer that reads
+  `Joint.metric_position` gets a clear "not set" signal instead
+  of a 2D landmark masquerading as metres. Writing 2D landmarks
+  into a metric field is a schema lie — the `oneof` plus the
+  coordinate-space discriminator make it structurally
+  impossible.
+- **Vision 3D body pose returns depth.** The body adapter writes
+  to `Joint.metric_position` in metres and sets
   `Body.coordinate_space = COORDINATE_SPACE_DEVICE_METRIC`; the
   canonical schema is already 3D-aware.
 - **Confidence is a real [0, 1] float from Vision.** No remapping
@@ -372,7 +400,12 @@ class MediaPipeHandAdapter(context: Context) {
                 joints = hand.mapIndexed { j, lm ->
                     Joint(
                         name = CANONICAL_JOINTS[j],
-                        position = Vec3(lm.x(), lm.y(), lm.z()),
+                        // MediaPipe gives normalised image coords
+                        // with a wrist-relative pseudo-depth z.
+                        // Populate image_landmark (NOT metric_position):
+                        // the oneof prevents consumers from reading
+                        // this as a metric 3D position.
+                        imageLandmark = ImageLandmark(lm.x(), lm.y(), lm.z()),
                         confidence = lm.visibility().orElse(1.0f),
                         state = TrackingState.TRACKED
                     )
@@ -392,12 +425,14 @@ Design notes:
   per-frame basis creates a copy; stream mode reuses the task's
   buffers.
 - **MediaPipe landmark z is relative to the wrist**, not in
-  metres. The adapter publishes `Hand.coordinate_space =
-  COORDINATE_SPACE_MEDIAPIPE_LANDMARK` so consumers either
+  metres. The adapter writes to `Joint.image_landmark` (NOT
+  `metric_position`) and publishes `Hand.coordinate_space =
+  COORDINATE_SPACE_MEDIAPIPE_LANDMARK`, so consumers either
   accept the relative scale explicitly or re-project the
-  landmarks using the camera intrinsics into
-  `COORDINATE_SPACE_DEVICE_METRIC` before use. The pose adapter
-  does the same for BlazePose landmarks.
+  landmarks using the camera intrinsics into `metric_position`
+  with `coordinate_space = COORDINATE_SPACE_DEVICE_METRIC`
+  before use. The pose adapter does the same for BlazePose
+  landmarks.
 - **Model versions are pinned.** The `.task` assets live in the
   app's bundle with a documented version string; a silently-
   updated model is a classification-of-gestures regression waiting
@@ -524,9 +559,11 @@ Automatic failures:
    the gesture.
 3. **Mixing 2D and 3D joints silently.** ARKit `VNDetectHumanHandPoseRequest`
    returns 2D image-space points; MediaPipe's z is relative;
-   OpenXR's is metric. An adapter that emits `Vec3` positions
-   without documenting which of these three the number means is a
-   bug factory.
+   OpenXR's is metric. The schema forces each adapter to populate
+   either `Joint.metric_position` or `Joint.image_landmark` (the
+   `oneof` makes it impossible to write to both) and to declare
+   `coordinate_space`; an adapter that emits numbers into a field
+   whose space it hasn't declared is a bug factory.
 4. **Latency measured on the simulator.** iOS Simulator ARKit runs
    on a desktop GPU; Quest Link runs on a desktop GPU. Headline
    latency numbers must come from the device, not the simulator.
