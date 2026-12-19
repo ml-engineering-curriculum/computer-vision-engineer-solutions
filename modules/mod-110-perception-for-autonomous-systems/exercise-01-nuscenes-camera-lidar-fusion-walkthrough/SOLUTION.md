@@ -351,10 +351,16 @@ eval:
    If the devkit cannot find scenes, no fusion will work. The
    devkit is the single source of truth for calibration.
 2. **Calibration round-trip.** For a random sample, project the
-   LiDAR points into each camera using the loader's calibration and
-   verify ≥90% of projected points fall in the image. A low
-   projection rate means `cam_from_lidar` is reversed or the
-   intrinsics are off.
+   LiDAR points into each camera using the loader's calibration.
+   Because the nuScenes LiDAR is a 360° sweep and each camera sees
+   only a narrow sector, the check must first restrict to points
+   with positive camera-frame depth (`z > 0` in the camera frame)
+   — points behind the camera, or in a different camera's sector,
+   are expected to miss. Then verify ≥90% of those forward-depth
+   points land inside the image. A low in-image fraction on the
+   forward-depth subset means `cam_from_lidar` is reversed or the
+   intrinsics are off. (Exercise 03's exporter reuses this same
+   positive-depth gating as its rejection criterion.)
 3. **Overfit-one-batch.** With `batch_size=1` and `epochs=200`, the
    model must drive training loss to near-zero on a single sample.
    A model that cannot overfit one batch has an architecture or

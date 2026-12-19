@@ -236,9 +236,16 @@ split:
 
 | Run | Training data | Eval data | Purpose |
 |---|---|---|---|
-| `real-only` | nuScenes trainval | nuScenes val | ceiling |
-| `sim-only` | 20k synthetic frames | nuScenes val | baseline |
-| `mixed-50` | 50/50 real + synthetic | nuScenes val | combined |
+| `real-only` | nuScenes `train` split within `v1.0-trainval` (via `nuscenes.utils.splits.train`) | nuScenes `val` split | ceiling |
+| `sim-only` | 20k synthetic frames | nuScenes `val` split | baseline |
+| `mixed-50` | 50/50 real (`train` split) + synthetic | nuScenes `val` split | combined |
+
+Training *must* use the official `train` scene list from the
+devkit, not the full `trainval` superset. `trainval` is the union
+`train ∪ val`, so training on `trainval` leaks every evaluation
+scene into the real-only baseline — invalidating the reported
+Δ<sub>sim→real</sub> and the mixed-vs-real decision below. The
+mixed run pulls its real half from the same `train` split.
 
 The report records, per run:
 
@@ -301,9 +308,12 @@ def generate_report(real_eval, sim_eval, mixed_eval, out_path):
    within a mm / degree.
 2. **Exporter round-trip.** Load five synthetic episodes with the
    `nuscenes-devkit` and run the exercise-01 calibration
-   round-trip test (project LiDAR into each camera; ≥90% of points
-   fall in-frame). If the test fails on synthetic data but passes
-   on real, the exporter is broken.
+   round-trip test: project LiDAR into each camera, keep only the
+   positive-depth (`z > 0` in that camera's frame) subset — points
+   behind the camera or in a neighbouring sector are expected to
+   miss — and require ≥90% of the forward-depth subset to land
+   in-frame. If the test fails on synthetic data but passes on
+   real, the exporter is broken.
 3. **Overfit-one-episode.** Train the model on a single synthetic
    episode until the loss is near-zero. Protects against an
    exporter-side label bug (e.g., box coordinates in the wrong

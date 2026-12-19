@@ -95,8 +95,11 @@ Datasets & Benchmarks 2023. <https://tsinghua-mars-lab.github.io/Occ3D/>).
 - Voxel size: 0.4 m in the horizontal plane, 0.4 m in height.
 - Grid extent: ±40 m in X, ±40 m in Y, −1 m to +5.4 m in Z (these
   are the benchmark defaults; the recipe pins them in the config).
-- Classes: 17 classes drawn from the nuScenes LiDAR-seg taxonomy,
-  plus a `free` class.
+- Classes: 18 output channels total — the 17 Occ3D-nuScenes
+  semantic IDs (0–16, drawn from the nuScenes LiDAR-seg taxonomy)
+  plus the `free` label at ID 17. The released Occ3D-nuScenes
+  labels use this exact 0..17 ID layout; a 17-channel head would
+  raise an out-of-bounds error on `free` voxels under cross-entropy.
 
 Head sketch:
 
@@ -112,10 +115,11 @@ class OccupancyHead(nn.Module):
 
     Input:  V -- (B, C, Z, H, W) voxel features from the BEV substrate.
     Output: logits -- (B, K, Z, H, W) per-voxel class logits over K
-            Occ3D-nuScenes classes (16 semantic + 1 free).
+            Occ3D-nuScenes classes (17 semantic IDs 0–16 + `free`
+            at ID 17 = 18 total).
     """
 
-    def __init__(self, in_channels: int, num_classes: int = 17):
+    def __init__(self, in_channels: int, num_classes: int = 18):
         super().__init__()
         self.decoder = nn.Sequential(
             nn.Conv3d(in_channels, in_channels, 3, padding=1),
@@ -237,7 +241,7 @@ model:
                        traffic_cone, barrier]
     occupancy:
       enabled: true
-      num_classes: 17                   # 16 semantic + free
+      num_classes: 18                   # Occ3D IDs 0–16 (semantic) + 17 (free)
       ignore_index: 255
 
 train:
