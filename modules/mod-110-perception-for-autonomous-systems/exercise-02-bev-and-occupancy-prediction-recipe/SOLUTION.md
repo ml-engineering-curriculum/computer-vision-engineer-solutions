@@ -1,8 +1,8 @@
 # Exercise 02 — BEV + Occupancy Prediction Recipe
 
 Module: `mod-110-perception-for-autonomous-systems`
-Type: implementation recipe (BEV detector + 3D occupancy predictor
-+ evaluation harness + grading rubric)
+Type: implementation recipe (BEV detector + 3D occupancy
+predictor + evaluation harness + grading rubric)
 
 ---
 
