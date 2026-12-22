@@ -133,7 +133,7 @@ and de-risking; H2 is biased to new capability.
 | Bet | Type | Owner (eng lead) | Business sponsor | Gate at month | Governance scope |
 |---|---|---|---|---|---|
 | **B1. `yard_mgmt_v2.1` corruption-robustness hardening** | maintenance | yard-perception-tl | yard-ops-dir | M3 — ImageNet-C–style corruption sweep passes v2 floor | NIST `Measure 2.5` (robustness) |
-| **B2. `dock_safety_v1` demographic audit + remediation** | maintenance + governance | safety-perception-tl | safety-dir | M4 — audit report + mitigation plan sign-off | NIST `Measure 2.11` (bias), OWASP ML05 |
+| **B2. `dock_safety_v1` demographic audit + remediation** | maintenance + governance | safety-perception-tl | safety-dir | M4 — audit report + mitigation plan sign-off | NIST `Measure 2.11` (bias) |
 | **B3. `yard_mgmt_v3` spike: multimodal VLM for container-damage narration** | de-risking | vlm-tl | yard-ops-dir | M6 — go / no-go on full build | NIST `Map 1.1` (context) |
 | **B4. `doc_capture_v3.1` edge-latency regression kill** | maintenance | edge-perf-tl | doc-ops-dir | M3 — P95 latency regression resolved | NIST `Measure 2.3` (perf) |
 
@@ -200,7 +200,7 @@ bets:
       headcount:
         - 1 adjudicator-SME embedded 10% time for 4 months
     risk_register_links:
-      - R-14 (vendor-VLM hallucination on damage class)
+      - R-17 (vendor-VLM hallucination on damage class)
       - R-22 (data-labelling drift in adjudicator annotations)
     governance:
       nist_rmf:
