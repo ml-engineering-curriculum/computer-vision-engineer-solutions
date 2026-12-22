@@ -293,12 +293,12 @@ Synthesis meeting (Tue 2026-11-24, 60 min):
   cv-robustness-leaderboard-refresh-2026 -> applicable now
     - No new spike; the current B1 floor is updated from the
       2024 to the 2026 reference.
-    - Risk-register impact: R-11 (robustness floor
+    - Risk-register impact: R-05 (robustness floor
       staleness) closed.
 
 Filed artefacts:
   spikes/        edge_vlm_distillation.md
-  risk_updates/  R-07.updated.md, R-11.closed.md
+  risk_updates/  R-07.updated.md, R-05.closed.md
   notes/         <one per paper>
   archive/       <paper links, hashes, retrieved timestamps>
 ```

@@ -185,7 +185,7 @@ is the sponsor's pre-registered success target.
       narration accuracy ≥ 0.85 on 200-container sample.
 
 **The risk we are managing.**
-- R-14  Vendor-VLM hallucination on damage class — current M.
+- R-17  Vendor-VLM hallucination on damage class — current M.
 - R-07  Demographic-audit methodology gap       — current H
         (resolving via B2).
 
@@ -207,7 +207,7 @@ is the sponsor's pre-registered success target.
   tolerance threshold; the mitigation plan is the deliverable.
 
 **Provenance.** roadmap v2026.12.0 §H1 bets; risk register
-v2026.12.0 §R-07, §R-14.
+v2026.12.0 §R-07, §R-17.
 ```
 
 Observe: there are no numbers that are not grounded, there is
