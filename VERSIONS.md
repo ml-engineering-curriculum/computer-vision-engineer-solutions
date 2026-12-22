@@ -10,3 +10,4 @@
 | 2026-12-11 | `fill-mod-104-3d-vision-nerf-and-gaussian-splatting-solutions` | `mod-104-3d-vision-nerf-and-gaussian-splatting` | Fill mod-104-3d-vision-nerf-and-gaussian-splatting module exercise solutions |
 | 2026-12-15 | `fill-mod-107-cv-data-engineering-and-synthetic-data-solutions` | `mod-107-cv-data-engineering-and-synthetic-data` | Fill mod-107-cv-data-engineering-and-synthetic-data module exercise solutions |
 | 2026-12-19 | `fill-mod-110-perception-for-autonomous-systems-solutions` | `mod-110-perception-for-autonomous-systems` | Fill mod-110-perception-for-autonomous-systems module exercise solutions |
+| 2026-12-21 | `fill-mod-111-cv-verticals-medical-geospatial-industrial-solutions` | `mod-111-cv-verticals-medical-geospatial-industrial` | Fill mod-111-cv-verticals-medical-geospatial-industrial module exercise solutions |
