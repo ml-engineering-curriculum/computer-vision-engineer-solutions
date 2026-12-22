@@ -11,3 +11,4 @@
 | 2026-12-15 | `fill-mod-107-cv-data-engineering-and-synthetic-data-solutions` | `mod-107-cv-data-engineering-and-synthetic-data` | Fill mod-107-cv-data-engineering-and-synthetic-data module exercise solutions |
 | 2026-12-19 | `fill-mod-110-perception-for-autonomous-systems-solutions` | `mod-110-perception-for-autonomous-systems` | Fill mod-110-perception-for-autonomous-systems module exercise solutions |
 | 2026-12-21 | `fill-mod-111-cv-verticals-medical-geospatial-industrial-solutions` | `mod-111-cv-verticals-medical-geospatial-industrial` | Fill mod-111-cv-verticals-medical-geospatial-industrial module exercise solutions |
+| 2026-12-22 | `fill-mod-112-staff-scope-cv-program-leadership-solutions` | `mod-112-staff-scope-cv-program-leadership` | Fill mod-112-staff-scope-cv-program-leadership module exercise solutions |
