@@ -59,7 +59,7 @@ Output artifacts:
 
 - `briefing_L1_executive.md` — one page, executive layer.
 - `briefing_L2_leadership_partner.md` — five pages, leadership
-  + partner layer.
+  and partner layer.
 - `briefing_L3_engineering.md` — up to twenty pages,
   engineering layer.
 - `briefing_pack_index.md` — the index with versioning,
@@ -180,7 +180,7 @@ is the sponsor's pre-registered success target.
 - B1  Yard-mgmt corruption-robustness v2.1  — gate at M3: floor
       metric reached.
 - B2  Dock-safety demographic audit         — gate at M4: audit
-      + mitigation plan signed.
+      and mitigation plan signed.
 - B3  Container-damage VLM spike             — gate at M6:
       narration accuracy ≥ 0.85 on 200-container sample.
 

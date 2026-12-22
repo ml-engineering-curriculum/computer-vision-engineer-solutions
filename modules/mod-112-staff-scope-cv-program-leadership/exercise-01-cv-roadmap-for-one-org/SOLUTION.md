@@ -126,7 +126,7 @@ either (a) gets a de-risking spike bet scheduled first, or
 ### 2.4 The 12-month plan (`roadmap.md`)
 
 The plan is organised in two halves. H1 is biased to maintenance
-+ de-risking; H2 is biased to new capability.
+and de-risking; H2 is biased to new capability.
 
 #### H1 (months 1–6)
 
