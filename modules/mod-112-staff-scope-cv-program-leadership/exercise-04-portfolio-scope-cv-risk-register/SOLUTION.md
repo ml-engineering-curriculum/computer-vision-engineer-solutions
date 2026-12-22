@@ -221,7 +221,19 @@ Invariants on the schema:
 
 The rows below are drill-grade illustrations for the
 NorthStar Freight running example. Numbers and system names
-are from the exercise set, not from any real operator.
+are from the exercise set, not from any real operator. The
+illustrative sample shown here is a subset of the full
+register; the running example's register additionally
+includes `R-05` (robustness-floor staleness, closed by
+exercise-02's paper-cadence refresh), `R-07` (demographic-
+audit methodology gap, resolving via B2), `R-17` (vendor-VLM
+hallucination on container-damage narration, open and gated
+by B3), and `R-22` (adjudicator-annotation drift on the B3
+narration training set, open), which is why those ids appear
+in the roadmap (exercise-01), the paper-cadence template
+(exercise-02), and the executive briefing (exercise-03) even
+though their full rows are not reproduced in the sample
+below. All four share this register's schema and governance.
 
 ```yaml
 risks:
